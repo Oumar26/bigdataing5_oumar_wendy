@@ -1,0 +1,16 @@
+date,etape,metrique,valeur,unite,contexte
+2026-11-26T12:13:29+01:00,ingest,taille_gz_2022,190125,octets,dvf_90_2022.csv.gz
+2026-11-26T12:13:29+01:00,ingest,taille_gz_2023,164922,octets,dvf_90_2023.csv.gz
+2026-11-26T12:13:29+01:00,ingest,taille_gz_2024,152298,octets,dvf_90_2024.csv.gz
+2026-11-26T12:13:29+01:00,ingest,taille_csv_2022,1499540,octets,dvf_90_2022.csv decompresse
+2026-11-26T12:13:29+01:00,ingest,taille_csv_2023,1208061,octets,dvf_90_2023.csv decompresse
+2026-11-26T12:13:29+01:00,ingest,taille_csv_2024,1151380,octets,dvf_90_2024.csv decompresse
+2026-11-26T12:13:29+01:00,ingest,taille_csv_totale,3858981,octets,somme des 3 CSV (borne sujet 1-5 Mo)
+2026-11-26T12:13:29+01:00,ingest,taille_gz_totale,507345,octets,somme des 3 .gz
+2026-11-26T12:15:00+01:00,profil,lignes_2022,8666,lignes,hors en-tete
+2026-11-26T12:15:00+01:00,profil,lignes_2023,7015,lignes,hors en-tete
+2026-11-26T12:15:00+01:00,profil,lignes_2024,6679,lignes,hors en-tete
+2026-11-26T12:15:00+01:00,profil,mutations_total,7559,mutations,id_mutation distincts par annee
+2026-11-26T12:15:00+01:00,profil,mutations_multilignes,5093,mutations,mutation repartie sur plusieurs lignes
+2026-11-26T12:15:00+01:00,profil,mutations_vente,7263,mutations,nature_mutation = Vente
+2026-11-26T12:15:00+01:00,profil,mutations_eligibles,4354,mutations,Vente + un seul local Maison/Appartement + aucun local pro

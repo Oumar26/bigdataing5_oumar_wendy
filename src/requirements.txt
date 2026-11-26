@@ -1,0 +1,4 @@
+# Fourni par l'image Vscode-pyspark d'Onyxia : python 3.14, pyspark 4.3.0, duckdb 2.0.1, aws CLI, kubectl
+duckdb==2.0.1
+dbt-core==1.12.7
+dbt-duckdb==1.11.1

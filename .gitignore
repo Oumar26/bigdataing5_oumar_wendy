@@ -1,0 +1,24 @@
+# Aucun fichier Markdown versionne, sauf le README (livrable impose)
+*.md
+!README.md
+
+# Donnees locales et secrets
+.env
+data/
+dvf_tmp/
+*.csv.gz
+*.parquet
+*.duckdb
+*.duckdb.wal
+
+# Python / dbt / Spark
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+src/dbt/**/target/
+src/dbt/**/logs/
+src/dbt/**/dbt_packages/
+spark-warehouse/
+metastore_db/
+derby.log
