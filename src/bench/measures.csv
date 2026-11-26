@@ -14,3 +14,6 @@ date,etape,metrique,valeur,unite,contexte
 2026-11-26T12:15:00+01:00,profil,mutations_multilignes,5093,mutations,mutation repartie sur plusieurs lignes
 2026-11-26T12:15:00+01:00,profil,mutations_vente,7263,mutations,nature_mutation = Vente
 2026-11-26T12:15:00+01:00,profil,mutations_eligibles,4354,mutations,Vente + un seul local Maison/Appartement + aucun local pro
+2026-11-26T16:40:11+00:00,ingest,taille_raw_s3_totale,3859675,octets,raw/ sur S3 (3 CSV + manifeste)
+2026-11-26T16:40:11+00:00,ingest,taille_csv_totale_upload,3858981,octets,somme des 3 CSV envoyes dans raw/
+2026-11-26T16:40:11+00:00,ingest,duree_ingest,14,secondes,telechargement + decompression + upload
