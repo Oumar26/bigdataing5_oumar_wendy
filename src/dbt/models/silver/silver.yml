@@ -1,0 +1,62 @@
+version: 2
+
+# Tests sur le SILVER : ce sont les memes exigences que sur le bronze, mais bloquantes (error).
+models:
+  - name: silver_dvf_lignes
+    description: "Lignes DVF typees (les lignes identiques sont des lots distincts et sont conservees)"
+    columns:
+      - name: date_mutation
+        data_tests: [not_null]
+      - name: annee
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [2022, 2023, 2024]
+                quote: false
+
+  - name: silver_mutations
+    description: "Une ligne par mutation, avec prix au m2 et motif d'exclusion"
+    columns:
+      - name: id_mutation
+        data_tests: [not_null, unique]
+      - name: motif_exclusion
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['retenue', '1_pas_une_vente', '2_aucun_logement', '3_plusieurs_logements',
+                         '4_local_professionnel', '5_mutation_incoherente', '6_valeur_manquante',
+                         '7_surface_manquante', '8_prix_m2_aberrant']
+      # Les tests suivants ne portent que sur les mutations retenues pour l'analyse
+      - name: nature_mutation
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Vente']
+              config: {where: "est_retenue"}
+      - name: type_logement
+        data_tests:
+          - not_null:
+              config: {where: "est_retenue"}
+          - accepted_values:
+              arguments:
+                values: ['Maison', 'Appartement']
+              config: {where: "est_retenue"}
+      - name: surface_logement
+        data_tests:
+          - not_null:
+              config: {where: "est_retenue"}
+      - name: prix_m2
+        data_tests:
+          - not_null:
+              config: {where: "est_retenue"}
+          - entre_bornes:
+              arguments:
+                min_value: "{{ var('prix_m2_min') }}"
+                max_value: "{{ var('prix_m2_max') }}"
+              config: {where: "est_retenue"}
+      - name: valeur_fonciere
+        data_tests:
+          - constante_par_groupe:
+              arguments:
+                group_by: id_mutation

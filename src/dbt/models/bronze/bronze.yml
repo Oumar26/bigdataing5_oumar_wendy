@@ -1,0 +1,46 @@
+version: 2
+
+# Tests sur le BRUT : ils decrivent les defauts connus de DVF.
+# Severite pilotee par la variable severite_bronze ('warn' par defaut, 'error' pour la demonstration).
+models:
+  - name: bronze_dvf
+    description: "Lignes DVF brutes (1 ligne = 1 disposition x 1 parcelle x 1 local)"
+    columns:
+      - name: id_mutation
+        data_tests:
+          - not_null:
+              config: {severity: "{{ var('severite_bronze') }}"}
+          # Echoue : une mutation est repartie sur plusieurs lignes
+          - unique:
+              config: {severity: "{{ var('severite_bronze') }}"}
+      - name: nature_mutation
+        data_tests:
+          # Echoue : il existe des echanges, adjudications, VEFA...
+          - accepted_values:
+              arguments:
+                values: ['Vente']
+              config: {severity: "{{ var('severite_bronze') }}"}
+      - name: valeur_fonciere
+        data_tests:
+          - not_null:
+              config: {severity: "{{ var('severite_bronze') }}"}
+          # La valeur fonciere doit etre la meme sur toutes les lignes d'une mutation
+          - constante_par_groupe:
+              arguments:
+                group_by: id_mutation
+              config: {severity: "{{ var('severite_bronze') }}"}
+      - name: surface_reelle_bati
+        data_tests:
+          # Un logement sans surface ne permet pas de calculer un prix au m2
+          - not_null:
+              config:
+                severity: "{{ var('severite_bronze') }}"
+                where: "type_local in ('Maison', 'Appartement')"
+      - name: latitude
+        data_tests:
+          - not_null:
+              config: {severity: "{{ var('severite_bronze') }}"}
+    data_tests:
+      # Lignes strictement identiques : lots identiques vendus ensemble (conserves dans le silver)
+      - aucun_doublon_exact:
+          config: {severity: "{{ var('severite_bronze') }}"}
