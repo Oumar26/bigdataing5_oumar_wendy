@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: raw
+    description: "CSV DVF geolocalise (Etalab) deposes dans raw/ par src/ingest/download_and_upload.sh"
+    tables:
+      - name: dvf_csv
+        description: "Les 3 fichiers dvf_90_<annee>.csv, lus tels quels (toutes les colonnes en texte)"
+        meta:
+          external_location: "read_csv('s3://{{ env_var('S3_BUCKET') }}/{{ env_var('S3_PREFIX', 'bigdata_project') }}/raw/dvf_{{ var('departement') }}_*.csv', all_varchar = true, filename = true)"

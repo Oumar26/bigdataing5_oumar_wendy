@@ -22,3 +22,6 @@ src/dbt/**/dbt_packages/
 spark-warehouse/
 metastore_db/
 derby.log
+
+# dbt : fichier utilisateur local
+src/dbt/.user.yml

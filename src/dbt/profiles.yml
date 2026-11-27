@@ -1,0 +1,19 @@
+# Profil dbt-duckdb pour Onyxia : aucun secret ici, tout vient des variables d'env du service.
+dvf:
+  target: onyxia
+  outputs:
+    onyxia:
+      type: duckdb
+      path: dvf.duckdb          # base locale de travail (ignoree par git)
+      threads: 2
+      extensions: [httpfs, parquet]
+      settings:
+        memory_limit: "1GB"     # le pod Vscode est limite a 2 Go
+      secrets:
+        - type: s3
+          key_id: "{{ env_var('AWS_ACCESS_KEY_ID') }}"
+          secret: "{{ env_var('AWS_SECRET_ACCESS_KEY') }}"
+          session_token: "{{ env_var('AWS_SESSION_TOKEN', '') }}"
+          endpoint: "{{ env_var('AWS_S3_ENDPOINT') }}"
+          region: "{{ env_var('AWS_DEFAULT_REGION', 'us-east-1') }}"
+          url_style: path

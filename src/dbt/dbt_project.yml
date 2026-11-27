@@ -1,0 +1,24 @@
+name: dvf
+version: "1.0"
+config-version: 2
+profile: dvf
+
+model-paths: ["models"]
+test-paths: ["tests"]
+target-path: target
+clean-targets: ["target"]
+
+vars:
+  departement: "90"
+  # Bornes de plausibilite du prix au m2 (euros), fixees apres exploration des donnees
+  prix_m2_min: 300
+  prix_m2_max: 8000
+  # Les tests sur le bronze documentent les defauts du brut : 'warn' en regime normal,
+  # 'error' pour les faire echouer volontairement (dbt test --vars '{severite_bronze: error}')
+  severite_bronze: warn
+
+models:
+  dvf:
+    # Bronze et silver sont ecrits en Parquet sur S3 (materialisation external de dbt-duckdb)
+    +materialized: external
+    +format: parquet
