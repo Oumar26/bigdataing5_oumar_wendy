@@ -63,3 +63,7 @@ date,etape,metrique,valeur,unite,contexte
 2026-11-30T10:02:47+01:00,spark_gold,lignes_evolution,109,lignes,gold/evolution_2022_2024
 2026-11-30T10:02:48+01:00,spark_gold,communes_fiables,22,zone x type,>= 10 ventes en 2022 et 2024
 2026-11-30T10:02:48+01:00,spark_gold,duree_gold,44.0,secondes,lecture silver -> ecriture gold, master local[2]
+2026-11-30T10:20:20+01:00,verify,ventes_recalculees,4290,mutations,DuckDB depuis raw/
+2026-11-30T10:20:20+01:00,verify,lignes_identiques,391/391,lignes,gold/prix_m2_annuel vs DuckDB
+2026-11-30T10:20:20+01:00,verify,evolutions_identiques,109/109,lignes,gold/evolution_2022_2024 vs DuckDB
+2026-11-30T10:20:20+01:00,verify,duree_duckdb_raw_vers_medianes,0.73,secondes,lecture raw/ CSV -> medianes (meme calcul que dbt+Spark)
