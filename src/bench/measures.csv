@@ -36,3 +36,30 @@ date,etape,metrique,valeur,unite,contexte
 2026-11-27T18:02:06+01:00,qualite,retenues_2023_Maison,611,mutations,ventes utilisables pour le prix au m2
 2026-11-27T18:02:06+01:00,qualite,retenues_2024_Appartement,670,mutations,ventes utilisables pour le prix au m2
 2026-11-27T18:02:06+01:00,qualite,retenues_2024_Maison,554,mutations,ventes utilisables pour le prix au m2
+2026-11-30T09:54:13+01:00,ingest,taille_raw_s3_totale,3859675,octets,raw/ sur S3 (3 CSV + manifeste)
+2026-11-30T09:54:13+01:00,ingest,taille_csv_totale_upload,3858981,octets,somme des 3 CSV envoyes dans raw/
+2026-11-30T09:54:13+01:00,ingest,duree_ingest,15,secondes,telechargement + decompression + upload
+2026-11-30T09:54:40+01:00,dbt,duree_dbt_build,17,secondes,bronze + silver + tests
+2026-11-30T09:54:41+01:00,qualite,lignes_bronze,22360,lignes,bronze = copie du brut
+2026-11-30T09:54:41+01:00,qualite,lignes_identiques_en_trop,3679,lignes,lignes strictement identiques (lots identiques, conserves)
+2026-11-30T09:54:41+01:00,qualite,lignes_silver,22360,lignes,lignes typees
+2026-11-30T09:54:41+01:00,qualite,mutations_silver,7559,mutations,une ligne par id_mutation
+2026-11-30T09:54:41+01:00,qualite,motif_1_pas_une_vente,296,mutations,silver_mutations.motif_exclusion
+2026-11-30T09:54:41+01:00,qualite,motif_2_aucun_logement,2037,mutations,silver_mutations.motif_exclusion
+2026-11-30T09:54:41+01:00,qualite,motif_3_plusieurs_logements,805,mutations,silver_mutations.motif_exclusion
+2026-11-30T09:54:41+01:00,qualite,motif_4_local_professionnel,67,mutations,silver_mutations.motif_exclusion
+2026-11-30T09:54:41+01:00,qualite,motif_5_mutation_incoherente,18,mutations,silver_mutations.motif_exclusion
+2026-11-30T09:54:41+01:00,qualite,motif_7_surface_manquante,6,mutations,silver_mutations.motif_exclusion
+2026-11-30T09:54:41+01:00,qualite,motif_8_prix_m2_aberrant,40,mutations,silver_mutations.motif_exclusion
+2026-11-30T09:54:41+01:00,qualite,motif_retenue,4290,mutations,silver_mutations.motif_exclusion
+2026-11-30T09:54:41+01:00,qualite,retenues_2022_Appartement,923,mutations,ventes utilisables pour le prix au m2
+2026-11-30T09:54:41+01:00,qualite,retenues_2022_Maison,729,mutations,ventes utilisables pour le prix au m2
+2026-11-30T09:54:41+01:00,qualite,retenues_2023_Appartement,803,mutations,ventes utilisables pour le prix au m2
+2026-11-30T09:54:41+01:00,qualite,retenues_2023_Maison,611,mutations,ventes utilisables pour le prix au m2
+2026-11-30T09:54:41+01:00,qualite,retenues_2024_Appartement,670,mutations,ventes utilisables pour le prix au m2
+2026-11-30T09:54:41+01:00,qualite,retenues_2024_Maison,554,mutations,ventes utilisables pour le prix au m2
+2026-11-30T10:02:46+01:00,spark_gold,ventes_entree,4290,mutations,silver est_retenue
+2026-11-30T10:02:46+01:00,spark_gold,lignes_prix_m2_annuel,391,lignes,gold/prix_m2_annuel
+2026-11-30T10:02:47+01:00,spark_gold,lignes_evolution,109,lignes,gold/evolution_2022_2024
+2026-11-30T10:02:48+01:00,spark_gold,communes_fiables,22,zone x type,>= 10 ventes en 2022 et 2024
+2026-11-30T10:02:48+01:00,spark_gold,duree_gold,44.0,secondes,lecture silver -> ecriture gold, master local[2]
