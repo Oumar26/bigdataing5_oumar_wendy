@@ -67,3 +67,16 @@ date,etape,metrique,valeur,unite,contexte
 2026-11-30T10:20:20+01:00,verify,lignes_identiques,391/391,lignes,gold/prix_m2_annuel vs DuckDB
 2026-11-30T10:20:20+01:00,verify,evolutions_identiques,109/109,lignes,gold/evolution_2022_2024 vs DuckDB
 2026-11-30T10:20:20+01:00,verify,duree_duckdb_raw_vers_medianes,0.73,secondes,lecture raw/ CSV -> medianes (meme calcul que dbt+Spark)
+2026-12-02T14:24:14+01:00,bench,mediane_duckdb_x1,0.024,secondes,mediane de 3 runs (gold commune x type x annee)
+2026-12-02T14:24:14+01:00,bench,mediane_duckdb_x10,0.037,secondes,mediane de 3 runs (gold commune x type x annee)
+2026-12-02T14:24:14+01:00,bench,mediane_duckdb_x100,0.053,secondes,mediane de 3 runs (gold commune x type x annee)
+2026-12-02T14:28:17+01:00,bench,mediane_spark_x1,1.411,secondes,mediane de 3 runs (gold commune x type x annee)
+2026-12-02T14:28:17+01:00,bench,mediane_spark_x10,1.36,secondes,mediane de 3 runs (gold commune x type x annee)
+2026-12-02T14:28:17+01:00,bench,mediane_spark_x100,3.603,secondes,mediane de 3 runs (gold commune x type x annee)
+2026-12-02T14:28:17+01:00,bench,spark_sp200_x10,1.108,secondes,shuffle.partitions=200 (defaut) vs 8 = 1.36
+2026-12-02T14:28:17+01:00,bench,demarrage_session_spark,10.67,secondes,getOrCreate local
+2026-12-02T14:28:20+01:00,bench,taille_s3_raw,3859675,octets,aws s3 ls --summarize
+2026-12-02T14:28:22+01:00,bench,taille_s3_bronze,682809,octets,aws s3 ls --summarize
+2026-12-02T14:28:24+01:00,bench,taille_s3_silver,763038,octets,aws s3 ls --summarize
+2026-12-02T14:28:26+01:00,bench,taille_s3_gold,74660,octets,aws s3 ls --summarize
+2026-12-02T14:28:27+01:00,bench,taille_s3_bench,10850215,octets,aws s3 ls --summarize
