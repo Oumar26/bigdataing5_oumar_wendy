@@ -80,3 +80,16 @@ date,etape,metrique,valeur,unite,contexte
 2026-12-02T14:28:24+01:00,bench,taille_s3_silver,763038,octets,aws s3 ls --summarize
 2026-12-02T14:28:26+01:00,bench,taille_s3_gold,74660,octets,aws s3 ls --summarize
 2026-12-02T14:28:27+01:00,bench,taille_s3_bench,10850215,octets,aws s3 ls --summarize
+2026-12-04T22:28:31+01:00,k8s_job,duree_job_gold,141,secondes,Job Kubernetes dvf-gold (pod dedie, Spark local)
+2026-12-04T22:31:13+01:00,iceberg,snapshots,4,snapshots,append 2022-2023, append 2024, overwrite (delete + append) apres ajout de colonne
+2026-12-04T22:31:13+01:00,iceberg,fichiers_donnees,3,fichiers,dossier data/ de la table (snapshots conserves)
+2026-12-04T22:31:13+01:00,iceberg,taille_donnees,38215,octets,Parquet geres par Iceberg, tous snapshots conserves
+2026-12-04T22:31:13+01:00,iceberg,fichiers_metadonnees,13,fichiers,metadata.json, manifest lists, manifests
+2026-12-04T22:31:13+01:00,iceberg,taille_metadonnees,46881,octets,surcout des metadonnees Iceberg
+2026-12-04T22:31:13+01:00,iceberg,duree_iceberg,5.6,secondes,creation + 4 snapshots + time travel + verification DuckDB
+2026-12-04T22:31:49+01:00,iceberg,snapshots,4,snapshots,append 2022-2023, append 2024, overwrite (delete + append) apres ajout de colonne
+2026-12-04T22:31:49+01:00,iceberg,fichiers_donnees,3,fichiers,dossier data/ de la table (snapshots conserves)
+2026-12-04T22:31:49+01:00,iceberg,taille_donnees,38215,octets,Parquet geres par Iceberg, tous snapshots conserves
+2026-12-04T22:31:49+01:00,iceberg,fichiers_metadonnees,13,fichiers,metadata.json, manifest lists, manifests
+2026-12-04T22:31:49+01:00,iceberg,taille_metadonnees,46874,octets,surcout des metadonnees Iceberg
+2026-12-04T22:31:49+01:00,iceberg,duree_iceberg,4.2,secondes,creation + 4 snapshots + time travel + verification DuckDB

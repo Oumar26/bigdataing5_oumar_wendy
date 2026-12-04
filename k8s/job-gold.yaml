@@ -1,0 +1,47 @@
+# Job Kubernetes : execute l'etape gold (PySpark, mode local) dans un pod dedie, hors du service VS Code.
+# Le pod clone le repo public, puis lance src/spark/run_gold.sh.
+# Les identifiants S3 viennent du Secret "dvf-s3" (cree par k8s/run_job_gold.sh, jamais versionne).
+# Usage : bash k8s/run_job_gold.sh
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: dvf-gold
+  labels:
+    app: dvf-pipeline
+    etape: gold
+spec:
+  backoffLimit: 0                 # pas de nouvelle tentative : un echec doit etre visible
+  ttlSecondsAfterFinished: 86400  # le pod termine est nettoye apres 24 h
+  template:
+    metadata:
+      labels:
+        app: dvf-pipeline
+        etape: gold
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: gold
+          image: inseefrlab/onyxia-vscode-pyspark:py3.14.7-spark4.3.0   # meme image que le service VS Code
+          command: ["bash", "-c"]
+          args:
+            - |
+              set -e
+              echo "[job] $$(TZ=Europe/Paris date '+%Y-%m-%d %H:%M:%S %Z') pod=$$(hostname) ns=$KUBERNETES_NAMESPACE"
+              git clone -q --depth 1 https://github.com/Oumar26/bigdataing5_oumar_wendy.git /tmp/repo
+              cd /tmp/repo
+              bash src/spark/run_gold.sh
+          envFrom:
+            - secretRef:
+                name: dvf-s3
+          env:
+            - name: KUBERNETES_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
+          resources:                # dimensionne pour tenir dans le quota du namespace
+            requests:
+              cpu: 500m
+              memory: 600Mi
+            limits:
+              cpu: "1"
+              memory: 1800Mi
